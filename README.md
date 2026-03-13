@@ -1,64 +1,66 @@
-# 多智能体全自动公众号发布系统
+# Multi-Agent WeChat Publisher (多智能体公众号自动发布系统)
 
-基于多智能体协作的公众号内容自动化生产与发布系统，集成 NVIDIA NIM API（GLM-4.7、MiniMax M2.1 等免费模型），实现从热点搜集到文章发布的全流程自动化。
+![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![AI-Powered](https://img.shields.io/badge/AI-Multi%20Agent-FF4B4B?style=for-the-badge)
+![NVIDIA NIM](https://img.shields.io/badge/NVIDIA-NIM-76B900?style=for-the-badge&logo=nvidia&logoColor=white)
+![WeChat](https://img.shields.io/badge/WeChat-Official%20Account-07C160?style=for-the-badge&logo=wechat&logoColor=white)
 
-## ✨ 核心特性
+一个基于**多智能体协作 (Multi-Agent Collaboration)** 的全自动公众号内容生产与发布系统。
 
-### 🤖 多智能体协作
-- **资讯搜集Agent**：自动爬取百度/知乎/微博热搜，AI分析选题价值
-- **内容创作Agent**：AI生成大纲、撰写正文、润色优化
-- **图片处理Agent**：自动搜索下载相关配图
-- **审核Agent**：敏感词检测、内容合规、质量评分
+本项目不仅仅是一个简单的自动发文脚本，更是一个**深度集成了行业数据分析与可视化**的内容生产流水线。它展示了如何利用 AI 智能体分工协作，完成从**热点搜集、深度选题、专业写作、数据图表生成**到**自动排版发布**的全过程。
 
-### 🧠 AI能力集成
-- 支持 NVIDIA NIM API 免费调用 GLM-4.7、MiniMax M2.1 等顶级模型
-- 智能选题分析与推荐
-- 自动生成高质量科技资讯文章
+## 🌟 核心亮点
 
-### 📤 自动发布
-- 自动上传图片素材到微信服务器
-- 自动创建公众号草稿
-- 支持半自动发布模式（人工确认后发布）
+### 1. 🤖 专业级多智能体协作架构
+系统内置了 5 个专职智能体，模拟真实的编辑部工作流：
+*   **🕵️ 资讯搜集 Agent**：全网监控百度、知乎、微博热搜，利用 AI 评估选题价值。
+*   **🧠 选题分析 Agent**：深度分析选题切入点，制定大纲。
+*   **✍️ 内容创作 Agent**：负责撰写深度长文，支持科技、财经等垂直领域。
+*   **🎨 视觉设计 Agent**：自动生成数据可视化图表（雷达图、柱状图、折线图），并搜索高质量配图。
+*   **⚖️ 审核主编 Agent**：负责敏感词过滤、合规性检查与质量打分。
 
-## 📁 目录结构
+### 2. 📊 强大的数据可视化能力
+内置专业的数据图表生成引擎 (`src/core/chart_generator.py`)，能够自动生成：
+*   **参数对比雷达图**：直观展示产品性能优势。
+*   **市场趋势折线图**：分析行业发展走势。
+*   **成本/性能对比柱状图**：多维度数据对比。
+*   *特别针对无人机/硬科技领域进行了深度优化（见 `scripts/publish_uav_optimized.py`）。*
+
+### 3. 🔌 兼容主流 AI 模型接口
+底层 AI 客户端经过重构，支持所有兼容 **OpenAI 接口** 的大模型服务：
+*   **NVIDIA NIM** (默认推荐，免费且强大)：支持 GLM-4.7, Llama 3, Mixtral 等。
+*   **DeepSeek (深度求索)**：支持 V3 和 R1 推理模型。
+*   **Moonshot (Kimi)** / **ZhipuAI (智谱)** / **Qwen (通义千问)**。
+*   **Local LLMs**：支持通过 Ollama 或 vLLM 部署的本地模型。
+
+### 4. 🚀 生产级自动化特性
+*   **自动排版**：内置 CSS 渲染引擎，生成符合微信公众号审美的排版。
+*   **素材管理**：自动上传图片到微信永久素材库。
+*   **异常重试**：网络波动自动重试，发布失败自动回滚。
+
+## 📂 项目结构
 
 ```
-公众号工作流/
+WeChat-OA-Workflow/
 ├── src/
-│   ├── ai/                    # AI服务模块
-│   │   ├── llm_client.py      # LLM客户端（NVIDIA NIM）
-│   │   └── prompts.py         # 提示词模板库
-│   │
-│   ├── agents/                # 智能体模块
-│   │   ├── base_agent.py      # 智能体基类
-│   │   ├── news_agent.py      # 资讯搜集智能体
-│   │   ├── writer_agent.py    # 内容创作智能体
-│   │   ├── image_agent.py     # 图片处理智能体
-│   │   ├── review_agent.py    # 审核智能体
-│   │   └── orchestrator.py    # 主控制器
-│   │
-│   ├── core/                  # 核心模块
-│   │   ├── publisher.py       # 微信发布
-│   │   ├── news_scraper.py    # 新闻爬取
-│   │   ├── content_generator.py
+│   ├── agents/                # 智能体集群
+│   │   ├── orchestrator.py    # 总指挥 (Orchestrator)
+│   │   ├── news_agent.py      # 资讯搜集
+│   │   ├── writer_agent.py    # 内容创作
+│   │   ├── image_agent.py     # 视觉设计
 │   │   └── ...
-│   │
-│   ├── config/                # 配置模块
-│   └── utils/                 # 工具模块
-│
-├── data/                      # 数据输出目录
-│   ├── charts/                # 图表
-│   └── images/                # 图片
-│
-├── docs/                      # 文档
-│   └── 多智能体公众号系统/
-│       └── ALIGNMENT_多智能体公众号系统.md
-│
-├── main_agent.py              # 多智能体入口 ⭐
-├── main.py                    # 原有入口
-├── requirements.txt           # 依赖列表
-├── .env                       # 环境变量
-└── README.md
+│   ├── ai/                    # AI 底层驱动
+│   │   └── llm_client.py      # 通用 LLM 客户端
+│   ├── core/                  # 核心功能组件
+│   │   ├── chart_generator.py # 数据图表生成引擎 ⭐
+│   │   ├── publisher.py       # 微信 API 交互
+│   │   └── ...
+├── scripts/                   # 垂直领域工作流脚本
+│   ├── publish_uav_optimized.py # 无人机行业深度分析工作流 ⭐
+│   └── ...
+├── data/                      # 数据产出目录
+├── main_agent.py              # 通用启动入口
+└── requirements.txt           # 项目依赖
 ```
 
 ## 🚀 快速开始

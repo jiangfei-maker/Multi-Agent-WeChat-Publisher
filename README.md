@@ -5,7 +5,12 @@
 ![NVIDIA NIM](https://img.shields.io/badge/NVIDIA-NIM-76B900?style=for-the-badge&logo=nvidia&logoColor=white)
 ![WeChat](https://img.shields.io/badge/WeChat-Official%20Account-07C160?style=for-the-badge&logo=wechat&logoColor=white)
 
+> **🚀 一站式公众号自动化工作流：从热点选题、文章撰写到自动排版发布。**
+
+![Dashboard Preview](docs/images/dashboard_preview.png)
+
 一个基于**多智能体协作 (Multi-Agent Collaboration)** 的全自动公众号内容生产与发布系统。
+
 
 本项目不仅仅是一个简单的自动发文脚本，更是一个**深度集成了行业数据分析与可视化**的内容生产流水线。它展示了如何利用 AI 智能体分工协作，完成从**热点搜集、深度选题、专业写作、数据图表生成**到**自动排版发布**的全过程。
 

@@ -1,0 +1,29 @@
+# Core dependencies
+requests==2.32.3
+python-dotenv==1.0.1
+
+# Data processing
+pandas==2.2.3
+numpy>=1.24.0
+
+# Visualization
+matplotlib==3.10.0
+seaborn==0.13.2
+
+# Text processing
+markdown==3.7
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+jieba>=0.42.1
+
+# Image processing
+Pillow>=10.0.0
+
+# Web interface (Streamlit)
+streamlit>=1.28.0
+
+# Word cloud
+wordcloud>=1.9.0
+
+# Optional: Excel support
+openpyxl>=3.1.0

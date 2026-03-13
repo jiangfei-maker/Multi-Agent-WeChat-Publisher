@@ -8,9 +8,16 @@ class Settings:
     WECHAT_APP_SECRET = os.getenv("WECHAT_APP_SECRET")
     WECHAT_PROXY = os.getenv("WECHAT_PROXY")
     
-    NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY")
-    DEFAULT_MODEL = os.getenv("DEFAULT_MODEL", "glm-4-7-flash")
+    # AI Configuration (OpenAI Compatible)
+    AI_BASE_URL = os.getenv("AI_BASE_URL", "https://integrate.api.nvidia.com/v1")
+    AI_API_KEY = os.getenv("AI_API_KEY", os.getenv("NVIDIA_API_KEY"))
+    AI_MODEL_NAME = os.getenv("AI_MODEL_NAME", os.getenv("DEFAULT_MODEL", "glm-4-7-flash"))
+    
+    # Deprecated but kept for backward compatibility
+    NVIDIA_API_KEY = AI_API_KEY
+    DEFAULT_MODEL = AI_MODEL_NAME
     FALLBACK_MODEL = os.getenv("FALLBACK_MODEL", "minimax-m2-1-250106")
+
     
     BING_API_KEY = os.getenv("BING_API_KEY")
     UNSPLASH_ACCESS_KEY = os.getenv("UNSPLASH_ACCESS_KEY")

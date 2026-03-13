@@ -80,16 +80,25 @@ pip install -r requirements.txt
 编辑 `.env` 文件：
 
 ```ini
-# NVIDIA NIM API配置 (必填)
-NVIDIA_API_KEY=nvapi-your-api-key-here
-
 # 微信公众号配置
 WECHAT_APP_ID=your_app_id
 WECHAT_APP_SECRET=your_app_secret
 
-# AI模型配置
-DEFAULT_MODEL=glm-4-7-flash
-FALLBACK_MODEL=minimax-m2-1-250106
+# AI模型配置 (支持 OpenAI 兼容接口)
+# 示例 1: NVIDIA NIM (默认)
+AI_BASE_URL=https://integrate.api.nvidia.com/v1
+AI_API_KEY=nvapi-your-key
+AI_MODEL_NAME=glm-4-7-flash
+
+# 示例 2: DeepSeek
+# AI_BASE_URL=https://api.deepseek.com
+# AI_API_KEY=sk-your-deepseek-key
+# AI_MODEL_NAME=deepseek-chat
+
+# 示例 3: Moonshot (Kimi)
+# AI_BASE_URL=https://api.moonshot.cn/v1
+# AI_API_KEY=sk-your-moonshot-key
+# AI_MODEL_NAME=moonshot-v1-8k
 ```
 
 ### 4. 运行多智能体系统
